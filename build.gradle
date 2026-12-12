@@ -1,0 +1,88 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    // Dev-only checks (src/selftest), never in the released jar.
+    selftest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "tablekeeper" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        "tablekeeper_selftest" {
+            sourceSet sourceSets.selftest
+        }
+    }
+
+    runs {
+        // Dev only: starts a server, runs the checks in src/selftest, then stops.
+        selftestServer {
+            server()
+            name = "Self-test Server"
+            source sourceSets.selftest
+            runDir = "run/selftest"
+            vmArg "-Dtablekeeper.selftest=server"
+        }
+        // Dev only: opens a test world, takes screenshots of the tables, then closes.
+        selftestClient {
+            client()
+            name = "Self-test Client"
+            source sourceSets.selftest
+            runDir = "run"
+            vmArg "-Dtablekeeper.selftest=client"
+            programArgs "--quickPlaySingleplayer", "tablekeeperselftest"
+        }
+    }
+}
+
+afterEvaluate {
+    sourceSets.selftest.compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output
+    sourceSets.selftest.runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.client.output
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 25
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}

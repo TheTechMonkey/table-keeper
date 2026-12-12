@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "tablekeeper",
+  "version": "${version}",
+  "name": "Table Keeper",
+  "description": "Crafting tables, smithing tables and anvils keep what you leave in them and show it on top. Enchanting tables keep their lapis. Anvils lose the work penalty, the Too Expensive limit and the renaming cost.",
+  "authors": ["TechMonkey"],
+  "contact": {
+    "sources": "https://github.com/TheTechMonkey/table-keeper"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.techmonkey.tablekeeper.TableKeeper"],
+    "client": ["com.techmonkey.tablekeeper.client.TableKeeperClient"]
+  },
+  "mixins": [
+    "tablekeeper.mixins.json",
+    {
+      "config": "tablekeeper.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "minecraft": "~26.4",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": ">=0.169.3",
+    "java": ">=25"
+  },
+  "breaks": {
+    "easyanvils": "*",
+    "visualworkbench": "*"
+  }
+}

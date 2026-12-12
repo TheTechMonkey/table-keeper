@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "tablekeeper_selftest",
+  "version": "1.0.0",
+  "name": "Table Keeper self-test (dev only)",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.techmonkey.tablekeeper.selftest.TableKeeperSelfTest"],
+    "client": ["com.techmonkey.tablekeeper.selftest.TableKeeperSelfTestClient"]
+  },
+  "depends": {
+    "tablekeeper": "*"
+  }
+}

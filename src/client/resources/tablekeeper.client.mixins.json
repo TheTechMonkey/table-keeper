@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.techmonkey.tablekeeper.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AnvilScreenMixin",
+    "EnchantTableRendererMixin",
+    "EnchantTableRenderStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
